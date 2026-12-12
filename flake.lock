@@ -930,11 +930,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794097953,
-        "narHash": "sha256-aVMkgjooz6w1B4H7bCy5GHOn6D0varlIHvEpb/4ZFq4=",
+        "lastModified": 1796695921,
+        "narHash": "sha256-RQzHKVM4SJ8ymFlCCfCLTpEPbcAJFNgT9mdvL0OaxMk=",
         "owner": "codersauce",
         "repo": "red",
-        "rev": "44cf2e477f525d8bc420aab6347b33ff2d052eb1",
+        "rev": "1ca5b15e9ffe9b3a0453e899ef3b98a250844c1e",
         "type": "github"
       },
       "original": {
