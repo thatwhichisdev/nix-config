@@ -1,4 +1,4 @@
-_: {
+{ inputs, ... }: {
   home-manager.sharedModules = [
     (
       { config, pkgs, ... }:
@@ -8,7 +8,7 @@ _: {
       {
         programs.codex = {
           enable = true;
-          package = pkgs.codex;
+          package = inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default;
           mutableSettings = true;
 
           settings = {

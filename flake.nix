@@ -37,6 +37,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    codex.url = "github:sadjow/codex-cli-nix";
 
     apple-silicon.url = "github:nix-community/nixos-apple-silicon";
 
