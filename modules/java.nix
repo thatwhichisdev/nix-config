@@ -9,9 +9,9 @@ in
     maven
     pkgs.jdt-language-server
     pkgs.quarkus
-    pkgs.jetbrains.idea
+    pkgs.intellij-idea
     pkgs.jetbrains.jdk
-    pkgs.jetbrains.datagrip
+    pkgs.datagrip
   ];
 
   environment.variables = {

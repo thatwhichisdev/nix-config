@@ -8,17 +8,17 @@ _: {
       {
         programs.codex = {
           enable = true;
-          # Codex 0.167.0 lacks inputs required by the new system-library hook.
-          # Keep its bundled libraries until nixpkgs migrates the package.
-          package = pkgs.codex.overrideAttrs {
-            dontCargoUseSystemLibs = true;
-          };
+          package = pkgs.codex;
           mutableSettings = true;
 
           settings = {
-            model = "gpt-6-astra";
+            model = "gpt-6.3-astra";
             model_reasoning_effort = "medium";
             approvals_reviewer = "auto_review";
+
+            sandbox_mode = "workspace-write";
+            # Allow config edits and atomic saves alongside the mutable config.
+            sandbox_workspace_write.writable_roots = [ "${homeDir}/.codex" ];
 
             projects = {
               "${homeDir}/development" = {
