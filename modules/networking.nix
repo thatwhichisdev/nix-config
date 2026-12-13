@@ -1,12 +1,9 @@
-{ pkgs, ... }:
+{ ... }:
 {
   services.resolved.enable = true;
 
   networking.networkmanager.enable = true;
   networking.networkmanager.wifi.backend = "iwd";
-  networking.networkmanager.plugins = [
-    pkgs.networkmanager-openconnect
-  ];
 
   networking.wireless.iwd = {
     enable = true;

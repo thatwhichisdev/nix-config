@@ -38,6 +38,19 @@
               fff = {
                 command = "/run/current-system/sw/bin/fff-mcp";
               };
+
+              konnect = {
+                command = "/run/current-system/sw/bin/konnect";
+
+                args = [
+                  "--config"
+                  "${homeDir}/.config/konnect/konnect.toml"
+                  "--client"
+                  "codex"
+                ];
+
+                default_tools_approval_mode = "approve";
+              };
             };
 
             tui = {
@@ -50,36 +63,6 @@
             features = {
               memories = true;
               memory_tool = true;
-            };
-          };
-
-          profiles = {
-            meetme = {
-              mcp_servers = {
-                atlassian = {
-                  url = "https://mcp.atlassian.com/v2/mcp";
-                };
-                dash0 = {
-                  url = "https://api.eu-west-1.aws.dash0.com/mcp";
-                };
-              };
-            };
-
-            dev = {
-              mcp_servers = {
-                konnect = {
-                  command = "/run/current-system/sw/bin/konnect";
-
-                  args = [
-                    "--config"
-                    "${homeDir}/.config/konnect/konnect.toml"
-                    "--client"
-                    "codex"
-                  ];
-
-                  default_tools_approval_mode = "approve";
-                };
-              };
             };
           };
         };

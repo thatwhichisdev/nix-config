@@ -7,10 +7,6 @@
 
   home-manager.sharedModules = [
     {
-      home.sessionVariables = {
-        GOPRIVATE = "github.com/lovoo/*";
-      };
-
       programs.git = {
         enable = true;
         settings = {

@@ -7,7 +7,6 @@
     ./hardware.nix
     ../../modules/bootvine.nix
     ../../modules/btop.nix
-    ../../modules/dash0.nix
     ../../modules/docker.nix
     ../../modules/fastfetch.nix
     ../../modules/fonts.nix
@@ -40,7 +39,6 @@
     ../../modules/tuigreet.nix
     ../../modules/viva/asahi.nix
     ../../modules/viva/nh.nix
-    ../../modules/viva/openconnect.nix
     ../../modules/viva/packages.nix
     ../../modules/xdg.nix
     ../../modules/xserver.nix

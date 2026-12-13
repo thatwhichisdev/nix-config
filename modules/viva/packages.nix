@@ -31,7 +31,6 @@ in
     steel
     systemctl-tui
     systemfd
-    teams-for-linux
     telegram-desktop
     tree
     usbutils
@@ -44,7 +43,6 @@ in
     docker-compose
     libusb1
     ragenix
-    postman
     fastpotify
     element-desktop
     fff-mcp
