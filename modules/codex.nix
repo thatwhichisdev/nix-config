@@ -1,15 +1,47 @@
 { inputs, ... }: {
   home-manager.sharedModules = [
     (
-      { config, pkgs, ... }:
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
       let
         homeDir = config.home.homeDirectory;
+        accounts = {
+          personal = "thatwhichisdev";
+          eager = "eagerware-dev";
+        };
+        githubUrl = "https://api.githubcopilot.com/mcp/";
+
+        githubHeaders =
+          account:
+          pkgs.writeShellScript "codex-github-${account}" ''
+            exec ${pkgs.jq}/bin/jq -eRs '
+              rtrimstr("\n") |
+              if . == "UNCONFIGURED" or . == "" then error("Set github/${account} in secrets/viva.yaml")
+              else {Authorization: ("Bearer " + .)} end
+            ' < "${config.sops.secrets."github/${account}".path}"
+          '';
       in
       {
+        sops.secrets = lib.genAttrs (map (name: "github/${name}") (builtins.attrValues accounts)) (_: {
+          mode = "0400";
+        });
+
         programs.codex = {
           enable = true;
           package = inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default;
           mutableSettings = true;
+
+          profiles = lib.mapAttrs (_: account: {
+            mcp_servers.github = {
+              enabled = true;
+              url = githubUrl;
+              http_headers_helper = "${githubHeaders account}";
+            };
+          }) accounts;
 
           settings = {
             model = "gpt-6.3-astra";
@@ -32,7 +64,8 @@
 
             mcp_servers = {
               github = {
-                url = "https://api.githubcopilot.com/mcp/";
+                enabled = false;
+                url = githubUrl;
               };
 
               fff = {

@@ -22,3 +22,7 @@
 !*.txt
 !*.png
 !*.
+
+!.sops.yaml
+!secrets/
+!secrets/viva.yaml

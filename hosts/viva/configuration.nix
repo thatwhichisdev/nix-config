@@ -40,6 +40,7 @@
     ../../modules/viva/asahi.nix
     ../../modules/viva/nh.nix
     ../../modules/viva/packages.nix
+    ../../modules/viva/sops.nix
     ../../modules/xdg.nix
     ../../modules/xserver.nix
     ../../modules/yazi.nix

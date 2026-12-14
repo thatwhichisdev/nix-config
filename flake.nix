@@ -39,6 +39,11 @@
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     codex.url = "github:sadjow/codex-cli-nix";
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     apple-silicon.url = "github:nix-community/nixos-apple-silicon";
 
     iets.url = "github:numtide/iets";
