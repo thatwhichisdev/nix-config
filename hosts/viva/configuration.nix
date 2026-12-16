@@ -30,6 +30,7 @@
     ../../modules/rededitor.nix
     ../../modules/rust.nix
     ../../modules/security.nix
+    ../../modules/sillytavern.nix
     ../../modules/ssh-agent.nix
     ../../modules/starship.nix
     ../../modules/steam.nix
