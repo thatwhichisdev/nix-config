@@ -511,6 +511,26 @@
         "type": "github"
       }
     },
+    "intellij-lsp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-stable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793973771,
+        "narHash": "sha256-CbkFZmMUiKaS8FtePsd7KMQQ1LPirHZ46Z5l+YkBmKY=",
+        "owner": "iainh",
+        "repo": "intellij-lsp",
+        "rev": "f080e8983bf427b7b6da45adaa3c594e6de1e7cb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iainh",
+        "repo": "intellij-lsp",
+        "type": "github"
+      }
+    },
     "konnect": {
       "inputs": {
         "nixpkgs": [
@@ -909,6 +929,7 @@
         "helix": "helix",
         "home-manager": "home-manager",
         "iets": "iets",
+        "intellij-lsp": "intellij-lsp",
         "konnect": "konnect",
         "niri": "niri",
         "nix-assets": "nix-assets",

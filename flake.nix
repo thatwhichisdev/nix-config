@@ -60,6 +60,9 @@
 
     helix.url = "github:helix-editor/helix";
 
+    intellij-lsp.url = "github:iainh/intellij-lsp";
+    intellij-lsp.inputs.nixpkgs.follows = "nixpkgs-stable";
+
     rededitor.url = "github:codersauce/red/main";
     rededitor.inputs.nixpkgs.follows = "nixpkgs-stable";
 

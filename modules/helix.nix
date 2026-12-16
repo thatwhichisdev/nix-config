@@ -4,6 +4,18 @@
   pkgs,
   ...
 }:
+let
+  intellijLsp = inputs.intellij-lsp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  intellijRoots = [
+    "pom.xml"
+    "build.gradle"
+    "build.gradle.kts"
+    "settings.gradle"
+    "settings.gradle.kts"
+    "BUILD.bazel"
+    "MODULE.bazel"
+  ];
+in
 {
   environment = {
     shellAliases.x = "hx";
@@ -15,6 +27,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    intellijLsp
     vscode-langservers-extracted
     typescript-language-server
     nixfmt
@@ -330,6 +343,14 @@
 
         languages = {
           language-server = {
+            intellij-idea = {
+              command = lib.getExe pkgs.python3;
+              args = [
+                "-I"
+                "${./helix-intellij.py}"
+                (lib.getExe intellijLsp)
+              ];
+            };
             uwu-colors = {
               command = "${pkgs.uwu-colors}/bin/uwu_colors";
             };
@@ -415,6 +436,13 @@
             {
               name = "java";
               auto-format = true;
+              roots = intellijRoots;
+              language-servers = [ "intellij-idea" ];
+            }
+            {
+              name = "kotlin";
+              roots = intellijRoots;
+              language-servers = [ "intellij-idea" ];
             }
             {
               name = "html";
