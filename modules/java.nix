@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  jdk = pkgs.jdk25_headless;
+  jdk = pkgs.jdk27_headless;
   maven = pkgs.maven.override { jdk_headless = jdk; };
 in
 {
@@ -16,7 +16,7 @@ in
 
   environment.variables = {
     JAVA_HOME = jdk.home;
-    # Keep JDK 27 available without putting its binaries on PATH.
-    JAVA_27_HOME = pkgs.jdk27_headless.home;
+    JAVA_27_HOME = jdk.home;
+    JAVA_25_HOME = pkgs.jdk25_headless.home;
   };
 }

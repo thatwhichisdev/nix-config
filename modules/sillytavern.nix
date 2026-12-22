@@ -6,9 +6,10 @@ in
   services.sillytavern = {
     enable = true;
     port = 8000;
-    # The packaged config lives under default/ in SillyTavern 1.19.1.
-    configFile = "${config.services.sillytavern.package}/lib/node_modules/sillytavern/default/config.yaml";
+    configFile = "${./sillytavern/config.yaml}";
   };
+
+  systemd.services.sillytavern.restartTriggers = [ config.services.sillytavern.configFile ];
 
   systemd.services.sillytavern.environment = {
     SILLYTAVERN_BROWSERLAUNCH_ENABLED = "false";

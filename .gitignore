@@ -11,6 +11,7 @@
 
 !modules/
 !modules/**/
+!modules/sillytavern/config.yaml
 
 !flake.lock
 
