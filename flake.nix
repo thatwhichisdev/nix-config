@@ -58,7 +58,15 @@
     fenix.url = "github:nix-community/fenix";
     fenix.inputs.nixpkgs.follows = "nixpkgs";
 
-    helix.url = "github:helix-editor/helix";
+    steelix.url = "github:mattwparas/helix/steel-event-system";
+
+    helix-plugins.url = "git+https://codeberg.org/maxschipper/helix-plugins-nix.git";
+    helix-plugins.inputs.nixpkgs.follows = "nixpkgs";
+
+    xit = {
+      url = "github:j03-dev/xit.hx";
+      flake = false;
+    };
 
     intellij-lsp.url = "github:iainh/intellij-lsp";
     intellij-lsp.inputs.nixpkgs.follows = "nixpkgs-stable";

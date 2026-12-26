@@ -5,6 +5,18 @@
   ...
 }:
 let
+  xit = pkgs.helixPlugins.buildHelixPlugin {
+    pname = "xit";
+    version = inputs.xit.shortRev;
+    src = inputs.xit;
+    passthru.pluginDependencies = [ pkgs.helixPlugins.notify-hx ];
+  };
+  xitLanguages = builtins.fromTOML (builtins.readFile "${inputs.xit}/languages/xit.toml");
+  xitGrammar = pkgs.runCommandCC "xit.so" { } ''
+    src=${inputs.xit}/grammar/xit/src
+    $CC -fPIC -shared -std=c11 -I "$src" "$src/parser.c" -o "$out"
+  '';
+
   intellijLsp = inputs.intellij-lsp.packages.${pkgs.stdenv.hostPlatform.system}.default;
   intellijRoots = [
     "pom.xml"
@@ -47,12 +59,28 @@ in
     uwu-colors
   ];
 
+  nixpkgs.overlays = [ inputs.helix-plugins.overlays.default ];
+
   home-manager.sharedModules = [
+    inputs.helix-plugins.homeManagerModules.default
     {
+      xdg.configFile = {
+        "helix/init.scm".source = ./init.scm;
+        "helix/runtime/grammars/xit.so".source = xitGrammar;
+        "helix/runtime/queries/xit".source = "${inputs.xit}/runtime/queries/xit";
+        "helix/runtime/queries/xit-conflict".source = "${inputs.xit}/runtime/queries/xit-conflict";
+      };
+
       programs.helix = {
         enable = true;
         defaultEditor = true;
-        package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        package = inputs.steelix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+        plugins = with pkgs.helixPlugins; [
+          oil-hx
+          helix-file-watcher
+          xit
+          yank-flash-hx
+        ];
 
         themes = {
           truecolors-dark = {
@@ -424,7 +452,7 @@ in
             };
           };
 
-          language = [
+          language = xitLanguages.language ++ [
             {
               name = "rust";
               auto-format = true;
