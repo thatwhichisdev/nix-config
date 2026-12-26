@@ -44,7 +44,7 @@
           }) accounts;
 
           settings = {
-            model = "gpt-6.3-astra";
+            model = "gpt-6.2-sol";
             model_reasoning_effort = "medium";
             approvals_reviewer = "auto_review";
 

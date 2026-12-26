@@ -5,6 +5,12 @@
   ...
 }:
 let
+  tree = pkgs.fetchFromGitHub {
+    owner = "thatwhichisdev";
+    repo = "tree.hx";
+    rev = "5081b11df8dba3648476312687566887af7b3b3b";
+    hash = "sha256-uhKb2kLzSJJOZeyf8R9L2WcPfV6YMagiWcBjvfQS8is=";
+  };
   xit = pkgs.helixPlugins.buildHelixPlugin {
     pname = "xit";
     version = inputs.xit.shortRev;
@@ -75,12 +81,11 @@ in
         enable = true;
         defaultEditor = true;
         package = inputs.steelix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-        plugins = with pkgs.helixPlugins; [
-          oil-hx
-          helix-file-watcher
-          xit
-          yank-flash-hx
-        ];
+
+        plugins = {
+          inherit tree xit;
+          inherit (pkgs.helixPlugins) helix-file-watcher yank-flash-hx;
+        };
 
         themes = {
           truecolors-dark = {

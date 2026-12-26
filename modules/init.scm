@@ -1,7 +1,7 @@
 (require "helix/keymaps.scm")
-(require "oil/oil.scm")
 (require "xit/xit.scm")
 (require "helix-file-watcher/file-watcher.scm")
+(require "tree/tree.scm")
 
 ;; Yank Flash writes its theme on the first yank and expects this directory to exist.
 (require (only-in "helix/static.scm" get-init-scm-path))
@@ -11,7 +11,7 @@
 (keymap (global)
   (normal
     (space
-      (o ":oil")
+      (o ":tree")
       (x ":Git"))))
 
 (spawn-watcher)
