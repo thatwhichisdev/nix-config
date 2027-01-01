@@ -27,6 +27,12 @@
 
           alias ll = ls -la
           alias fg = job unfreeze
+
+          def nix-github-hash [repo: string, rev: string] {
+              nix store prefetch-file --unpack --json $"https://github.com/($repo)/archive/($rev).tar.gz"
+              | from json
+              | get hash
+          }
         '';
 
         envFile.text = ''

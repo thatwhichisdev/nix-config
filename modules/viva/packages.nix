@@ -11,6 +11,8 @@ let
           hash = "sha256-e/uJwqYszz7ASo5elWcTIX6Smb0xJgQZA5fgHuwvzaE=";
         };
       });
+
+  mercat = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.mercat;
 in
 {
   environment.systemPackages = with pkgs; [
@@ -49,5 +51,6 @@ in
     papirus-icon-theme
     wl-screenrec
     libva
+    mercat
   ];
 }

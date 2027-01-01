@@ -60,6 +60,8 @@
 
     steelix.url = "github:mattwparas/helix/steel-event-system";
 
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
     helix-plugins.url = "git+https://codeberg.org/maxschipper/helix-plugins-nix.git";
     helix-plugins.inputs.nixpkgs.follows = "nixpkgs";
 

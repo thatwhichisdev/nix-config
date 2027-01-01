@@ -8,20 +8,16 @@ let
   tree = pkgs.fetchFromGitHub {
     owner = "thatwhichisdev";
     repo = "tree.hx";
-    rev = "5081b11df8dba3648476312687566887af7b3b3b";
-    hash = "sha256-uhKb2kLzSJJOZeyf8R9L2WcPfV6YMagiWcBjvfQS8is=";
+    rev = "85764a908e8cf74a5da8aa6c4284e6471663e410";
+    hash = "sha256-MVIxdfuwVQpCr5TR62qJxEB13WV55GZihiiGRQ45DH8=";
   };
-  xit = pkgs.helixPlugins.buildHelixPlugin {
-    pname = "xit";
-    version = inputs.xit.shortRev;
-    src = inputs.xit;
-    passthru.pluginDependencies = [ pkgs.helixPlugins.notify-hx ];
+
+  mermaid = pkgs.fetchFromGitHub {
+    owner = "thatwhichisdev";
+    repo = "mermaid.hx";
+    rev = "eceb08d0f530a7625a61dc5c2cd01e940612581e";
+    hash = "sha256-cDeXoqPrq7lIy8EyA9YrB+sWvnzTtogJSGZk/kJk2U4=";
   };
-  xitLanguages = builtins.fromTOML (builtins.readFile "${inputs.xit}/languages/xit.toml");
-  xitGrammar = pkgs.runCommandCC "xit.so" { } ''
-    src=${inputs.xit}/grammar/xit/src
-    $CC -fPIC -shared -std=c11 -I "$src" "$src/parser.c" -o "$out"
-  '';
 
   intellijLsp = inputs.intellij-lsp.packages.${pkgs.stdenv.hostPlatform.system}.default;
   intellijRoots = [
@@ -50,7 +46,7 @@ in
     typescript-language-server
     nixfmt
     nixfmt-tree
-    nil
+    nixd
     rust-analyzer-nightly
     lldb
     yaml-language-server
@@ -72,9 +68,7 @@ in
     {
       xdg.configFile = {
         "helix/init.scm".source = ./init.scm;
-        "helix/runtime/grammars/xit.so".source = xitGrammar;
-        "helix/runtime/queries/xit".source = "${inputs.xit}/runtime/queries/xit";
-        "helix/runtime/queries/xit-conflict".source = "${inputs.xit}/runtime/queries/xit-conflict";
+        "helix/runtime/queries/tree-hx".source = "${tree}/runtime/queries/tree-hx";
       };
 
       programs.helix = {
@@ -83,7 +77,7 @@ in
         package = inputs.steelix.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
         plugins = {
-          inherit tree xit;
+          inherit tree mermaid;
           inherit (pkgs.helixPlugins) helix-file-watcher yank-flash-hx;
         };
 
@@ -105,6 +99,9 @@ in
             "diff.delta" = "base09";
             "diff.minus" = "base08";
             "diff.plus" = "base0B";
+            "diff.plus.tree" = "#50d880";
+            "diff.delta.tree" = "#ffcf4d";
+            "diff.minus.tree" = "#ff6262";
             "error" = "base08";
             "function" = "base0D";
             "hint" = "base03";
@@ -384,6 +381,13 @@ in
                 (lib.getExe intellijLsp)
               ];
             };
+            nixd = {
+              command = lib.getExe pkgs.nixd;
+
+              config.nixd = {
+                nixpkgs.expr = "import ${inputs.nixpkgs} { }";
+              };
+            };
             uwu-colors = {
               command = "${pkgs.uwu-colors}/bin/uwu_colors";
             };
@@ -437,27 +441,9 @@ in
               command = "harper-ls";
               args = [ "--stdio" ];
             };
-            gopls = {
-              command = "gopls";
-
-              config = {
-                gofumpt = false;
-                staticcheck = true;
-                usePlaceholders = true;
-
-                hints = {
-                  assignVariableTypes = true;
-                  compositeLiteralFields = true;
-                  constantValues = true;
-                  functionTypeParameters = true;
-                  parameterNames = true;
-                  rangeVariableTypes = true;
-                };
-              };
-            };
           };
 
-          language = xitLanguages.language ++ [
+          language = [
             {
               name = "rust";
               auto-format = true;
@@ -556,18 +542,8 @@ in
               auto-format = true;
               formatter.command = "nixfmt -";
               language-servers = [
-                "nil"
+                "nixd"
                 "uwu-colors"
-              ];
-            }
-            {
-              name = "go";
-              auto-format = true;
-              formatter = {
-                command = "gofmt";
-              };
-              language-servers = [
-                "gopls"
               ];
             }
           ];
